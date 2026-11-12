@@ -11,7 +11,7 @@ optimizers and models written by hand, with no ML frameworks.
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/ml-from-scratch.git
+git clone https://github.com/TudorDobroghii/ml-from-scratch.git
 cd ml-from-scratch
 pip install -r requirements.txt
 ```
