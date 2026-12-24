@@ -7,7 +7,8 @@ optimizers and models written by hand, with no ML frameworks.
 |---|---|---|
 | [`mushroom-classification/`](mushroom-classification/) | Logistic regression by maximum likelihood, optimized with a hand-written Adam | 86.5 % test accuracy on 61k mushrooms |
 | [`mushroom-classification/`](mushroom-classification/) | Multilayer perceptron with hand-written backpropagation, trained by SGD | 100.0 % test accuracy on the same data |
-| [`digit-recognition/`](digit-recognition/) | Multinomial logit fitted with a hand-written BFGS | *Work in progress* |
+| [`digit-recognition/`](digit-recognition/) | Multinomial logit fitted with a hand-written BFGS | 89% accuracy on 42000 images (MNIST)|
+| [`digit-recognition/`](digit-recognition/) | Convolutional Neural Network | *Work in Progress*|
 
 ## Setup
 
