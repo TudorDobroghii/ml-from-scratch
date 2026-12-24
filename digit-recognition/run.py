@@ -1,7 +1,7 @@
 """Fits the multinomial logit on handwriting.csv and reports train/test accuracy.
 
-Put handwriting.csv in the same folder as this file and mlogit.py, then run:
-    python run_mlogit.py
+Put handwriting.csv in the same folder as this file, then run:
+    python run.py
 """
 import os
 import time
@@ -22,7 +22,7 @@ def main():
     print(f"Loaded {m} images with {p} pixels, {d} classes ({time.perf_counter() - t0:.1f}s)")
     print("Class counts:", Y.sum(axis=0).astype(int))
 
-    X_train, X_test, Y_train, Y_test = ml.train_test_split(X, Y, 0.7, 123456)
+    X_train, Y_train, X_test, Y_test = ml.train_test_split(X, Y, 0.7, 123456)
     print(f"Train: {len(X_train)}  Test: {len(X_test)}")
     print(f"Parameters: {(d - 1) * (p + 1)}")
 
