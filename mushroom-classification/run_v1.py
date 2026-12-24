@@ -8,7 +8,8 @@ import time
 
 import numpy as np
 
-from main_v1 import accuracy, adam, func_llh, load_data, logistic_prediction, mini_batch_grad_llh
+from dataset import load_data
+from main_v1 import accuracy, adam, func_llh, logistic_prediction, mini_batch_grad_llh
 
 
 def main() -> None:

@@ -1,28 +1,34 @@
-# Logistic Regression with Adam, from Scratch
+# Mushroom Classification, from Scratch
 
-Binary logistic regression fit by maximum likelihood, using a hand-written
-implementation of the **Adam** optimizer (Kingma & Ba, 2015). Only NumPy and
-pandas are used: no scikit-learn, no autodiff.
+Two binary classifiers written by hand, using only NumPy and pandas (no
+scikit-learn, no autodiff):
 
-The model classifies mushrooms as poisonous or edible using the
+1. **Logistic regression** fit by maximum likelihood, using a hand-written
+   implementation of the **Adam** optimizer (Kingma & Ba, 2015).
+2. **A multilayer perceptron (MLP)** with hand-written backpropagation, trained by
+   stochastic gradient descent.
+
+Both classify mushrooms as poisonous or edible using the
 [Secondary Mushroom dataset](https://archive.ics.uci.edu/dataset/848/secondary+mushroom+dataset).
 
 ## Results
 
-| | |
-|---|---|
-| Observations / features | 61,069 / 110 (after one-hot encoding) |
-| Train / test split | 80 / 20 (seed 42) |
-| Adam iterations to convergence | 170,229 |
-| Train accuracy | 86.1 % |
-| Test accuracy | **86.5 %** |
+61,069 observations and 110 features after one-hot encoding, split 80 / 20 (seed 42).
+The two scripts take different rows as the test set.
 
-Train and test accuracy are almost the same, so the model is not overfitting.
-What remains is the bias of a linear decision boundary on this data.
+| | Logistic regression | MLP |
+|---|---|---|
+| Training | 170,229 Adam iterations | 100 epochs of SGD |
+| Train accuracy | 86.1 % | 100.0 % |
+| Test accuracy | **86.5 %** | **100.0 %** |
 
-## Method
+For logistic regression, train and test accuracy are almost the same, so the model is
+not overfitting. What remains is the bias of a linear decision boundary, which the
+hidden layers of the MLP remove.
 
-**Preprocessing.** Numeric columns are kept as-is. Each categorical column with
+## Logistic regression
+
+**Preprocessing (both models).** Numeric columns are kept as-is. Each categorical column with
 *K* levels becomes *K − 1* dummy variables, with the first level in sorted order as
 the reference category. Rows are shuffled with a seeded permutation.
 
@@ -60,23 +66,55 @@ falls below $\delta$.
 Hyperparameters: $\alpha = 10^{-3}$, $\beta_1 = 0.9$, $\beta_2 = 0.999$,
 $\varepsilon = 10^{-8}$, $\delta = 10^{-8}$, batch size 128.
 
+## Multilayer perceptron
+
+**Architecture.** With $p = 110$ inputs:
+Dense($p$, $p$) → ReLU → Dense($p$, $p$) → ReLU → Dense($p$, 1) → Sigmoid.
+Features are standardised with the mean and standard deviation of the training split.
+
+**Loss.** Negative Bernoulli log-likelihood (binary cross-entropy), for output $\hat p$:
+
+$$
+L = -\big[ y \log \hat p + (1-y) \log(1-\hat p) \big], \qquad
+\frac{\partial L}{\partial \hat p} = \frac{\hat p - y}{\hat p (1-\hat p)}.
+$$
+
+**Backpropagation.** Each layer receives the gradient of the loss with respect to its
+output and returns the gradient with respect to its input. For a dense layer
+$z = Wx + b$ and an activation $a = f(z)$:
+
+$$
+\frac{\partial L}{\partial W} = \frac{\partial L}{\partial z} x^\top, \quad
+\frac{\partial L}{\partial b} = \frac{\partial L}{\partial z}, \quad
+\frac{\partial L}{\partial x} = W^\top \frac{\partial L}{\partial z}, \quad
+\frac{\partial L}{\partial z} = \frac{\partial L}{\partial a} \odot f'(z).
+$$
+
+**Training.** SGD with one observation per update, reshuffled every epoch, learning
+rate 0.01. Weights use He initialisation (variance $2/n_{\text{in}}$), biases start at zero.
+
 ## Usage
 
 ```bash
 pip install -r ../requirements.txt
 python run_v1.py                      # default: seed 42, 20% test split
 python run_v1.py --seed 7 --test-frac 0.3
+python run_MLP.py                     # multilayer perceptron
 ```
 
-A full run takes about 1 to 2 minutes on a laptop CPU, because the mini-batch
-gradient is a plain Python loop.
+Logistic regression takes about 1 to 2 minutes on a laptop CPU and the MLP roughly 10,
+because the updates are plain Python loops.
 
 ## Files
 
-| File                          | Contents |
-|-------------------------------|---|
-| `main_v1.py`                  | Data loading, log-likelihood, mini-batch gradient, Adam, prediction, accuracy |
-| `run_v1.py`                   | Train/test split, training, and evaluation script |
+| File | Contents |
+|---|---|
+| `dataset.py` | Data loading and one-hot encoding, shared by both models |
+| `main_v1.py` | Logistic regression: log-likelihood, mini-batch gradient, Adam, prediction, accuracy |
+| `run_v1.py` | Trains and evaluates the logistic regression |
+| `Neural.py` | Dense, ReLU and Sigmoid layers, loss and its gradient |
+| `training.py` | The `MLP` class: forward pass, SGD training loop, prediction |
+| `run_MLP.py` | Trains and evaluates the MLP |
 | `data/secondary_mushroom.csv` | Dataset (CC BY 4.0, Wagner, Heider & Hattab, 2021) |
 
 ## Data source

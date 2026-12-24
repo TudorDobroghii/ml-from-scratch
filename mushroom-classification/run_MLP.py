@@ -1,17 +1,12 @@
+"""Train the from-scratch MLP on the mushroom data and report accuracy.
+
+Usage:
+    python run_MLP.py
+"""
 import numpy as np
 
-from Neural import load_data
+from dataset import load_data
 from training import MLP
-
-
-def predict(model, X):
-    probs = []
-    for x in X:
-        output = x.reshape(-1, 1)
-        for layer in model.network:
-            output = layer.forward(output)
-        probs.append(output.item())
-    return np.array(probs)
 
 
 def run(path, seed=42, train_frac=0.8, n_rows=None):
@@ -34,8 +29,8 @@ def run(path, seed=42, train_frac=0.8, n_rows=None):
     model = MLP(X_train, y_train)
     model.train()
 
-    train_acc = np.mean((predict(model, X_train) >= 0.5) == y_train)
-    test_acc = np.mean((predict(model, X_test) >= 0.5) == y_test)
+    train_acc = np.mean((model.predict(X_train) >= 0.5) == y_train)
+    test_acc = np.mean((model.predict(X_test) >= 0.5) == y_test)
 
     print(f"Loss: {model.average_errors[0]:.4f} -> {model.average_errors[-1]:.4f}")
     print(f"Train accuracy: {train_acc:.3f}")
