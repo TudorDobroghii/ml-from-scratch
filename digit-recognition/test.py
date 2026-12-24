@@ -1,4 +1,4 @@
-"""Tests for main.py. Run with `pytest test.py` or `python test.py`.
+"""Tests for main_v1.py. Run with `pytest test.py` or `python test.py`.
 
 Uses small synthetic data, so it does not need handwriting.csv.
 """

@@ -1,14 +1,14 @@
 """Train logistic regression with the from-scratch Adam optimizer and report accuracy.
 
 Usage:
-    python run.py [--data data/secondary_mushroom.csv] [--seed 42] [--test-frac 0.2]
+    python run_v1.py [--data data/secondary_mushroom.csv] [--seed 42] [--test-frac 0.2]
 """
 import argparse
 import time
 
 import numpy as np
 
-from main import accuracy, adam, func_llh, load_data, logistic_prediction, mini_batch_grad_llh
+from main_v1 import accuracy, adam, func_llh, load_data, logistic_prediction, mini_batch_grad_llh
 
 
 def main() -> None:

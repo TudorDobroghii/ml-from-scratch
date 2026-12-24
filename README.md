@@ -5,7 +5,7 @@ optimizers and models written by hand, with no ML frameworks.
 
 | Project | Method | Result |
 |---|---|---|
-| [`logistic-regression-adam/`](logistic-regression-adam/) | Logistic regression by maximum likelihood, optimized with a hand-written Adam | 86.5 % test accuracy on 61k mushrooms |
+| [`logistic-regression-adam/`](mushroom-classification/) | Logistic regression by maximum likelihood, optimized with a hand-written Adam | 86.5 % test accuracy on 61k mushrooms |
 | [`digit-recognition/`](digit-recognition/) | *Coming soon* | |
 
 ## Setup

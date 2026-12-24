@@ -64,8 +64,8 @@ $\varepsilon = 10^{-8}$, $\delta = 10^{-8}$, batch size 128.
 
 ```bash
 pip install -r ../requirements.txt
-python run.py                      # default: seed 42, 20% test split
-python run.py --seed 7 --test-frac 0.3
+python run_v1.py                      # default: seed 42, 20% test split
+python run_v1.py --seed 7 --test-frac 0.3
 ```
 
 A full run takes about 1 to 2 minutes on a laptop CPU, because the mini-batch
@@ -73,10 +73,10 @@ gradient is a plain Python loop.
 
 ## Files
 
-| File | Contents |
-|---|---|
-| `main.py` | Data loading, log-likelihood, mini-batch gradient, Adam, prediction, accuracy |
-| `run.py` | Train/test split, training, and evaluation script |
+| File                          | Contents |
+|-------------------------------|---|
+| `main_v1.py`                  | Data loading, log-likelihood, mini-batch gradient, Adam, prediction, accuracy |
+| `run_v1.py`                   | Train/test split, training, and evaluation script |
 | `data/secondary_mushroom.csv` | Dataset (CC BY 4.0, Wagner, Heider & Hattab, 2021) |
 
 ## Data source
