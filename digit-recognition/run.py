@@ -35,9 +35,6 @@ def main():
     print(f"Train accuracy: {train_acc:.4f}")
     print(f"Test accuracy:  {test_acc:.4f}")
 
-    np.save(os.path.join(HERE, "theta_hat.npy"), theta_hat)
-    print("Saved theta_hat.npy")
-
 
 if __name__ == "__main__":
     main()
