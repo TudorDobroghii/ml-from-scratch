@@ -1,50 +1,81 @@
 % Build: pdflatex mlp.tex && pdftocairo -svg mlp.pdf mlp.svg
-\documentclass[tikz,border=10pt]{standalone}
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}\renewcommand{\familydefault}{\sfdefault}
 \usepackage{amsmath}
 \usetikzlibrary{backgrounds}
-\definecolor{inputc}{HTML}{4C78A8}
-\definecolor{hiddenc}{HTML}{2A9D8F}
-\definecolor{outputc}{HTML}{D1495B}
+\definecolor{inputc}{HTML}{3D5A98}
+\definecolor{hiddenc}{HTML}{1F8A84}
+\definecolor{outputc}{HTML}{D9534F}
+\definecolor{ink}{HTML}{263238}
+\pgfdeclarelayer{panels}
 \pgfdeclarelayer{edges}
-\pgfsetlayers{background,edges,main}
+\pgfsetlayers{background,panels,edges,main}
 \begin{document}
 \begin{tikzpicture}[
-  x=1cm, y=1cm,
-  neuron/.style={circle, draw=#1, fill=#1!15, line width=0.9pt,
-                 minimum size=10.5mm, inner sep=0pt, font=\small},
-  edge/.style={draw=black!30, line width=0.35pt},
-  title/.style={font=\bfseries, align=center},
-  note/.style={font=\small, align=center, text=black!75},
+  x=1cm, y=1cm, text=ink,
+  neuron/.style={circle, draw=white, fill=#1, text=white, line width=1.4pt,
+                 minimum size=11.5mm, inner sep=0pt, font=\small},
+  panel/.style={fill=#1!9, rounded corners=9pt},
+  edge/.style={draw=#1!45, line width=0.5pt},
+  title/.style={font=\bfseries, text=#1},
+  sub/.style={font=\footnotesize, text=ink!75},
+  weight/.style={font=\footnotesize, text=ink!85, align=center},
+  eq/.style={font=\small},
   show background rectangle,
-  background rectangle/.style={fill=white, rounded corners=6pt},
+  background rectangle/.style={fill=white, rounded corners=8pt},
 ]
-  % rows 1-3 are units 1-3, the last row is unit 110
-  \foreach \lab/\y in {1/2.6, 2/1.3, 3/0, 110/-2.6} {
-    \node[neuron=inputc]  (x-\lab) at (0,\y)   {$x_{\lab}$};
-    \node[neuron=hiddenc] (h-\lab) at (4,\y)   {$a^{(1)}_{\lab}$};
-    \node[neuron=hiddenc] (k-\lab) at (8,\y)   {$a^{(2)}_{\lab}$};
-  }
-  \node[neuron=outputc] (out) at (12,0) {$\hat p$};
-  \foreach \c in {0,4,8} \node at (\c,-1.2) {$\vdots$};
+  \def\xa{0} \def\xb{4.6} \def\xc{9.2} \def\xd{13.8}
 
+  % one tinted panel per layer
+  \begin{pgfonlayer}{panels}
+    \foreach \x/\c in {\xa/inputc, \xb/hiddenc, \xc/hiddenc}
+      \fill[panel=\c] (\x-0.95,-3.35) rectangle (\x+0.95,3.35);
+    \fill[panel=outputc] (\xd-0.95,-0.95) rectangle (\xd+0.95,0.95);
+  \end{pgfonlayer}
+
+  % units 1, 2, ..., 109, 110
+  \foreach \lab/\y in {1/2.6, 2/1.3, 109/-1.3, 110/-2.6} {
+    \node[neuron=inputc]  (x-\lab) at (\xa,\y) {$x_{\lab}$};
+    \node[neuron=hiddenc] (h-\lab) at (\xb,\y) {$a^{(1)}_{\lab}$};
+    \node[neuron=hiddenc] (k-\lab) at (\xc,\y) {$a^{(2)}_{\lab}$};
+  }
+  \node[neuron=outputc] (out) at (\xd,0) {\normalsize$\hat p$};
+  \foreach \x/\c in {\xa/inputc, \xb/hiddenc, \xc/hiddenc}
+    \foreach \y in {-0.25,0,0.25} \fill[\c] (\x,\y) circle (1.5pt);
+
+  % fully connected edges
   \begin{pgfonlayer}{edges}
-    \foreach \i in {1,2,3,110} {
-      \foreach \j in {1,2,3,110} {
-        \draw[edge] (x-\i) -- (h-\j);
-        \draw[edge] (h-\i) -- (k-\j);
+    \foreach \i in {1,2,109,110} {
+      \foreach \j in {1,2,109,110} {
+        \draw[edge=inputc]  (x-\i) -- (h-\j);
+        \draw[edge=hiddenc] (h-\i) -- (k-\j);
       }
-      \draw[edge] (k-\i) -- (out);
+      \draw[edge=outputc] (k-\i) -- (out);
     }
   \end{pgfonlayer}
 
-  \node[title] at (0,4.0)  {Input\\[-1pt]\normalfont\small 110 features};
-  \node[title] at (4,4.0)  {Hidden layer 1\\[-1pt]\normalfont\small 110 units, ReLU};
-  \node[title] at (8,4.0)  {Hidden layer 2\\[-1pt]\normalfont\small 110 units, ReLU};
-  \node[title] at (12,4.0) {Output\\[-1pt]\normalfont\small 1 unit, sigmoid};
+  % layer names
+  \foreach \x/\c/\t/\s in {\xa/inputc/Input/110 features,
+                           \xb/hiddenc/Hidden layer 1/{110 units, ReLU},
+                           \xc/hiddenc/Hidden layer 2/{110 units, ReLU},
+                           \xd/outputc/Output/{1 unit, sigmoid}} {
+    \node[title=\c] at (\x,4.2) {\t};
+    \node[sub] at (\x,3.75) {\s};
+  }
 
-  \node[note] at (0,-4.0)  {$x$};
-  \node[note] at (4,-4.0)  {$a^{(1)} = \mathrm{ReLU}\big(W_1 x + b_1\big)$};
-  \node[note] at (8,-4.0)  {$a^{(2)} = \mathrm{ReLU}\big(W_2 a^{(1)} + b_2\big)$};
-  \node[note] at (12,-4.0) {$\hat p = \sigma\big(W_3 a^{(2)} + b_3\big)$};
+  % weight matrices
+  \node[weight] at (2.3,3.15)  {$W_1$\\[-1pt]$110\times110$};
+  \node[weight] at (6.9,3.15)  {$W_2$\\[-1pt]$110\times110$};
+  \node[weight] at (11.5,3.15) {$W_3$\\[-1pt]$1\times110$};
+
+  % forward pass
+  \node[eq] at (\xa,-3.9) {$x$};
+  \node[eq] at (\xb,-3.9) {$a^{(1)} = \mathrm{ReLU}(W_1 x + b_1)$};
+  \node[eq] at (\xc,-3.9) {$a^{(2)} = \mathrm{ReLU}(W_2\, a^{(1)} + b_2)$};
+  \node[eq] at (\xd,-3.9) {$\hat p = \sigma(W_3\, a^{(2)} + b_3)$};
+
+  % equal space left and right of the network's midpoint (x = 6.9)
+  \path (6.9-8.5,0) (6.9+8.5,0);
 \end{tikzpicture}
 \end{document}
