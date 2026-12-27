@@ -72,7 +72,9 @@ $\varepsilon = 10^{-8}$, $\delta = 10^{-8}$, batch size 128.
 Dense($p$, $p$) → ReLU → Dense($p$, $p$) → ReLU → Dense($p$, 1) → Sigmoid.
 Features are standardised with the mean and standard deviation of the training split.
 
-![MLP architecture: 110 inputs, two hidden layers of 110 ReLU units, one sigmoid output](figures/mlp.svg)
+<p align="center">
+  <img src="figures/mlp.svg" alt="MLP architecture: 110 inputs, two hidden layers of 110 ReLU units, one sigmoid output">
+</p>
 
 **Loss.** Negative Bernoulli log-likelihood (binary cross-entropy), for output $\hat p$:
 

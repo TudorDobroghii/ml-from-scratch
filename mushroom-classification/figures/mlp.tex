@@ -74,5 +74,8 @@
   \node[eq] at (\xb,-3.9) {$a^{(1)} = \mathrm{ReLU}(W_1 x + b_1)$};
   \node[eq] at (\xc,-3.9) {$a^{(2)} = \mathrm{ReLU}(W_2\, a^{(1)} + b_2)$};
   \node[eq] at (\xd,-3.9) {$\hat p = \sigma(W_3\, a^{(2)} + b_3)$};
+
+  % equal space left and right of the network's midpoint (x = 6.9)
+  \path (6.9-8.5,0) (6.9+8.5,0);
 \end{tikzpicture}
 \end{document}
